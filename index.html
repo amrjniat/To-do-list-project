@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7.5 12.2l3 3L16.8 9"/></svg>
+          </span>
+          <span>مهامي</span>
+        </div>
+        <nav class="filters" aria-label="تصفية المهام">
+          <button class="filter active" data-filter="all">
+            <span class="nav-icon">▦</span>
+            <span>كل المهام</span>
+            <span class="count" id="allCount">0</span>
+          </button>
+          <button class="filter" data-filter="active">
+            <span class="nav-icon">○</span>
+            <span>قيد التنفيذ</span>
+            <span class="count" id="activeCount">0</span>
+          </button>
+          <button class="filter" data-filter="completed">
+            <span class="nav-icon">✓</span>
+            <span>مكتمل</span>
+            <span class="count" id="completedCount">0</span>
+          </button>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        مهام اليوم
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="todayLabel"></p>
+          <h1>قائمة المهام</h1>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.64 5.64l1.42 1.42M16.94 16.94l1.42 1.42M18.36 5.64l-1.42 1.42M7.06 16.94l-1.42 1.42"/><circle cx="12" cy="12" r="4"/></svg>
+        </button>
+      </header>
+
+      <form class="task-form" id="taskForm">
+        <input id="taskInput" type="text" maxlength="120" placeholder="ما المهمة التي تريد إنجازها؟" autocomplete="off">
+        <button type="submit">
+          <span>إضافة مهمة</span>
+          <span aria-hidden="true">＋</span>
+        </button>
+      </form>
+
+      <div class="progress-card">
+        <div class="progress-copy">
+          <span>تقدمك اليوم</span>
+          <strong id="progressText">0%</strong>
+        </div>
+        <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      </div>
+
+      <div class="list-header">
+        <h2 id="listTitle">كل المهام</h2>
+        <button class="clear-button" id="clearCompleted" type="button">مسح المكتمل</button>
+      </div>
+
+      <div class="task-list" id="taskList"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="editModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+      <div class="modal-head">
+        <h2 id="editTitle">تعديل المهمة</h2>
+        <button class="icon-button" id="closeModal" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <form id="editForm">
+        <input id="editInput" type="text" maxlength="120" autocomplete="off">
+        <div class="modal-actions">
+          <button class="cancel-button" id="cancelEdit" type="button">إلغاء</button>
+          <button class="save-button" type="submit">حفظ التعديل</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
